@@ -10,18 +10,26 @@
       padding: 0;
       box-sizing: border-box;
     }
-
+    html, body {
+      width: 100%;
+    }
     body {
       background: #000;
       color: #e0e0e0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 15px;
       line-height: 1.7;
-      padding: 60px 24px;
-      max-width: 860px;
+      padding: 60px 5vw;
+      width: 100%;
       margin: 0 auto;
+      position: relative;
+      overflow-x: hidden;
     }
-
+    .content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
     .intro h1 {
       font-size: 26px;
       font-weight: 500;
@@ -29,16 +37,13 @@
       letter-spacing: -0.3px;
       margin-bottom: 14px;
     }
-
     .intro p {
       color: #aaa;
       margin-bottom: 6px;
     }
-
     .block {
       margin-top: 36px;
     }
-
     .block-title {
       font-size: 12px;
       font-weight: 600;
@@ -47,57 +52,49 @@
       color: #666;
       margin-bottom: 10px;
     }
-
     .block ul {
       list-style: none;
     }
-
     .block ul li {
       color: #ccc;
       padding: 2px 0;
     }
-
     .block ul li::before {
       content: "—  ";
       color: #444;
     }
-
-    .divider {
-      height: 1px;
-      background: #1a1a1a;
-      margin: 52px 0;
+    /* "Builds" / "Models" gibi maddeler normal yazıdan daha büyük ve belirgin olsun */
+    .block ul.skills li {
+      font-size: 19px;
+      font-weight: 600;
+      color: #fff;
+      padding: 4px 0;
     }
-
     .gallery-section {
       margin-bottom: 56px;
     }
-
     .gallery-section h2 {
-      font-size: 18px;
-      font-weight: 500;
+      font-size: 28px;
+      font-weight: 600;
       color: #fff;
       margin-bottom: 6px;
     }
-
     .gallery-section .hint {
       font-size: 13px;
       color: #555;
       margin-bottom: 22px;
     }
-
     .gallery {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 14px;
     }
-
     .gallery-item {
       background: #0c0c0c;
       border: 1px solid #1c1c1c;
       border-radius: 4px;
       overflow: hidden;
     }
-
     .gallery-item img {
       width: 100%;
       height: 160px;
@@ -105,20 +102,6 @@
       display: block;
       background: #080808;
     }
-
-    .gallery-item .info {
-      padding: 10px 12px;
-      border-top: 1px solid #1c1c1c;
-    }
-
-    .gallery-item .name {
-      font-size: 13px;
-      color: #bbb;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
     .empty {
       color: #444;
       font-size: 13px;
@@ -127,108 +110,70 @@
       border: 1px dashed #1e1e1e;
       border-radius: 4px;
     }
-
-    .footer {
-      margin-top: 40px;
-      padding-top: 24px;
-      border-top: 1px solid #1a1a1a;
-      font-size: 12px;
-      color: #444;
-    }
   </style>
+<base target="_blank">
 </head>
 <body>
-
-<div class="intro">
-    <h1>Hi! I'm derklum.</h1>
-    <p>I'm a builder and modeller for Roblox Studio. 
-    (I use Blender for models). 
-    I started in 2024.</p>
-</div>
-
-  <div class="block">
-    <div class="block-title">What I Can Do</div>
-    <ul>
-      <li>Builds</li>
-      <li>Models</li>
-    </ul>
+  <div class="content">
+    <div class="intro">
+        <h1>Hi! I'm derklum.</h1>
+        <p>I'm a builder and modeller for Roblox Studio. 
+        (I use Blender for models). 
+        I started in 2024.</p>
+    </div>
+    <div class="block">
+      <div class="block-title">What I Can Do</div>
+      <ul class="skills">
+        <li>Builds</li>
+        <li>Models</li>
+      </ul>
+    </div>
+    <div class="block">
+      <div class="block-title">Why Choose Me</div>
+      <ul>
+        <li>Fast Delivery (bsc i not have life)</li>
+        <li>Good models (i think)</li>
+      </ul>
+    </div>
+    <div class="gallery-section">
+      <h2>Builds</h2>
+      <div class="gallery" id="builds-gallery"></div>
+    </div>
+    <div class="gallery-section">
+      <h2>Models</h2>
+      <div class="gallery" id="models-gallery"></div>
+    </div>
   </div>
-
-  <div class="block">
-    <div class="block-title">Why Choose Me</div>
-    <ul>
-      <li>Fast Delivery (bsc i not have life)</li>
-      <li>Good models (i think)</li>
-    </ul>
-  </div>
-
-  <div class="divider"></div>
-
-  <div class="gallery-section">
-    <h2>Builds</h2>
-    <div class="gallery" id="builds-gallery"></div>
-  </div>
-
-  <div class="gallery-section">
-    <h2>Models</h2>
-    <div class="gallery" id="models-gallery"></div>
-  </div>
-
-  <div class="footer">
-    derklum · Roblox Studio
-  </div>
-
   <script>
     const imageExts = ['.png', '.jpg', '.jpeg', '.webp', '.gif'];
-
-    // Builds klasöründeki dosya isimleri
     const buildsFiles = [
       // "map1.png",
       // "house.jpg",
     ];
-
-    // Models klasöründeki dosya isimleri
     const modelsFiles = [
        "1.png",
     ];
-
     function loadGallery(folder, files, containerId) {
       const container = document.getElementById(containerId);
-
       if (!files || files.length === 0) {
         container.innerHTML = '<div class="empty">No items yet. Add images to the ' + folder + ' folder and update the list in index.html</div>';
         return;
       }
-
       files.forEach(filename => {
         const ext = filename.slice(filename.lastIndexOf('.')).toLowerCase();
         if (!imageExts.includes(ext)) return;
-
         const item = document.createElement('div');
         item.className = 'gallery-item';
-
         const img = document.createElement('img');
         img.src = folder + '/' + filename;
         img.alt = filename;
         img.loading = 'lazy';
-
-        const info = document.createElement('div');
-        info.className = 'info';
-
-        const name = document.createElement('div');
-        name.className = 'name';
-        name.textContent = filename.replace(/\.[^/.]+$/, "");
-
-        info.appendChild(name);
         item.appendChild(img);
-        item.appendChild(info);
         container.appendChild(item);
       });
     }
-
     loadGallery('Builds', buildsFiles, 'builds-gallery');
     loadGallery('Models', modelsFiles, 'models-gallery');
   </script>
-
 </body>
 </html>
